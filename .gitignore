@@ -1,0 +1,13 @@
+logs.json
+**/target/
+Cargo.lock
+**/*.rs.bk
+**/tests/output/
+**/target/debug/
+**/target/release
+.venv
+**/key.txt
+**/output
+hadolint
+mooc_SA.json
+gha-*
