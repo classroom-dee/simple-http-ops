@@ -4,48 +4,48 @@ kind: Kustomization
 # NewNames are for local dev
 # These are filled by Workflow
 images:
-  - name: api
-    newName: europe-north1-docker.pkg.dev/project-44f50a83-ee46-46c4-a3d/test-repo/api
-    newTag: 4.8-1a9d12a
-  - name: backup
-    newName: gcr.io/google.com/cloudsdktool/google-cloud-cli
-    newTag: stable
-  - name: broadcaster
-    newName: europe-north1-docker.pkg.dev/project-44f50a83-ee46-46c4-a3d/test-repo/broadcaster
-    newTag: 4.8-1a9d12a
-  - name: cron
-    newName: europe-north1-docker.pkg.dev/project-44f50a83-ee46-46c4-a3d/test-repo/cron
-    newTag: 4.8-1a9d12a
-  - name: postgres
-    newName: postgres
-    newTag: "13"
-  - name: redis
-    newName: redis
-    newTag: "7"
-  - name: static
-    newName: europe-north1-docker.pkg.dev/project-44f50a83-ee46-46c4-a3d/test-repo/static
-    newTag: 4.8-1a9d12a
+- name: api
+  newName: europe-north1-docker.pkg.dev/project-44f50a83-ee46-46c4-a3d/test-repo/api
+  newTag: 4.10-75e8099
+- name: backup
+  newName: gcr.io/google.com/cloudsdktool/google-cloud-cli
+  newTag: stable
+- name: broadcaster
+  newName: europe-north1-docker.pkg.dev/project-44f50a83-ee46-46c4-a3d/test-repo/broadcaster
+  newTag: 4.10-75e8099
+- name: cron
+  newName: europe-north1-docker.pkg.dev/project-44f50a83-ee46-46c4-a3d/test-repo/cron
+  newTag: 4.10-75e8099
+- name: postgres
+  newName: postgres
+  newTag: "13"
+- name: redis
+  newName: redis
+  newTag: "7"
+- name: static
+  newName: europe-north1-docker.pkg.dev/project-44f50a83-ee46-46c4-a3d/test-repo/static
+  newTag: 4.10-75e8099
 
 # urls
 # branch is pushed first then tags
 # so no problem with actions
 resources:
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/volumes/pvc.yaml
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/secrets.yaml
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/redis.yaml
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/pg-stset.yaml
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/statefulset.yaml
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/service.yaml
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/ingress.yaml
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/cronjob.yaml
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/pg-backup-cron.yaml
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/hpa.yaml
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/pod-monitor.yaml
-  - https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/ksa.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/volumes/pvc.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/secrets.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/redis.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/pg-stset.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/statefulset.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/service.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/ingress.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/cronjob.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/pg-backup-cron.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/hpa.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/pod-monitor.yaml
+- https://raw.githubusercontent.com/classroom-dee/simple-http-ops/main/manifests/ksa.yaml
 
-patches:
   # Path should be relative to the kustomization file containing the patch
-  - path: patch-sa.yaml
-    target:
-      kind: ServiceAccount
-      name: gcs-sa
+patches:
+- path: patch-sa.yaml
+  target:
+    kind: ServiceAccount
+    name: gcs-sa
